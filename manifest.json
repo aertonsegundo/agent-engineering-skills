@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "architecture-fit-gate",
+      "source": "https://github.com/aertonsegundo/architecture-fit-gate",
+      "commit": "f9e36ac5bdee11eed6823c0c0a0c6ff405815614",
+      "license": "MIT",
+      "files": {
+        ".gitignore": "e43b0f988953ae3a84b00331d0ccf5f7d51cb3cf",
+        "LICENSE": "fe957e35c2f672c3f0058890077289ad5e972316",
+        "README.md": "ef42a8c71e7abd4d05e8133a4f3cf8d03d7918c2",
+        "SKILL.md": "407aab1ac9bfa42e3d2cb37a6f728432b163516b",
+        "references/adoption-triggers.md": "c6118ba2761685fc722923958fbe1337bd2eaab4",
+        "references/architecture-comparisons.md": "93367c2a4d8000cc2e23dc825b1960fe693440b0",
+        "references/decision-framework.md": "ee58ac21ada668bdd470c74f32b5ae918efd065b",
+        "references/examples.md": "f34f52a9eaacd42b804eabf06035628605c6a8c0",
+        "tests/regression-cases.md": "a8771be09803c0f52cbf8dc5e5476feaf247cb53"
+      }
+    },
+    {
+      "name": "payment-systems-correctness",
+      "source": "https://github.com/aertonsegundo/payment-systems-correctness",
+      "commit": "dfa82d23b232ce719db73d6d8fdb24036dea8a95",
+      "license": "MIT",
+      "files": {
+        ".gitignore": "cd52719b17f177806d60ae6697ceecf08572a29b",
+        "LICENSE": "fe957e35c2f672c3f0058890077289ad5e972316",
+        "README.md": "e31a25e72119cdcea7190242f7993ed604cde751",
+        "SKILL.md": "18e3a66f67fc82b02dd2e2277a9d1f24f78e5b0f",
+        "references/examples.md": "caa7c57a958293de7db0eb5b684f6888ed1b40d1",
+        "references/idempotency-and-webhooks.md": "e48a482fa10c571ba55848190d70e5d7913dc2fe",
+        "references/ledger-and-balances.md": "efcdb66757078b30c57c9c4d172ab095508f603c",
+        "references/reconciliation-and-settlement.md": "30c89c3d85de4ab781fdc58d999da0e8ebd5acd1",
+        "references/withdrawals-and-risk.md": "ddfddc4046d6a64b90b026d6a77c5735b46325ba",
+        "tests/regression-cases.md": "7603c3f2247d4b450afa2fb33400d27b98336dd6"
+      }
+    }
+  ]
+}
