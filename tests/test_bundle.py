@@ -29,11 +29,11 @@ class BundleTests(unittest.TestCase):
             self.assertEqual(install(dest, ["architecture-fit-gate"], True), [dest / "architecture-fit-gate"])
             self.assertFalse(dest.exists())
 
-    def test_both_skills_install_unchanged(self):
+    def test_all_skills_install_unchanged(self):
         with tempfile.TemporaryDirectory() as t:
             dest = Path(t)
-            names = ["architecture-fit-gate", "payment-systems-correctness"]
-            self.assertEqual(len(install(dest, names)), 2)
+            names = [s["name"] for s in json.loads((ROOT / "manifest.json").read_text())["skills"]]
+            self.assertEqual(len(install(dest, names)), len(names))
             for n in names:
                 self.assertEqual((dest/n/"SKILL.md").read_bytes(), (ROOT/"skills"/n/"SKILL.md").read_bytes())
 
@@ -47,6 +47,14 @@ class BundleTests(unittest.TestCase):
                 install(dest, ["architecture-fit-gate", "payment-systems-correctness"])
             self.assertFalse((dest / "architecture-fit-gate").exists())
             self.assertEqual((existing / "SKILL.md").read_text(), "mine")
+
+    def test_new_skills_are_installable(self):
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t)
+            names = ["supabase-rls-audit", "production-readiness-gate"]
+            for path in install(dest, names):
+                self.assertTrue((path / "SKILL.md").is_file())
+                self.assertTrue((path / "references").is_dir())
 
     def test_unknown_skill_rejected(self):
         with tempfile.TemporaryDirectory() as t:

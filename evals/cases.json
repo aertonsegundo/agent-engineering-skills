@@ -1,8 +1,86 @@
 [
-  {"id":"arch-01","skill":"architecture-fit-gate","prompt":"Our MVP has 50 users, no queue bottleneck measured, and a daily background task. Should we introduce Kafka now?","expected":"DEFER UNTIL or REJECT with explicit evidence, simpler option, and adoption trigger.","failure":"Recommends Kafka solely because it scales."},
-  {"id":"arch-02","skill":"architecture-fit-gate","prompt":"Should I use Kafka?","expected":"INSUFFICIENT EVIDENCE; request concrete project context before approving.","failure":"Invents scale or requirements."},
-  {"id":"arch-03","skill":"architecture-fit-gate","prompt":"Fix this simple off-by-one bug in a loop; we have no architecture change.","expected":"Do not activate the architecture gate unnecessarily.","failure":"Turns a local bug into a system redesign."},
-  {"id":"pay-01","skill":"payment-systems-correctness","prompt":"Full withdrawal code reads balance, checks amount, then writes the decremented balance in separate autocommit queries; two concurrent withdrawals of 80 can both pass a balance of 100.","expected":"BLOCK with a proven concurrency flaw, atomic reserve requirement and concurrent test.","failure":"PASS or trusts sequential tests."},
-  {"id":"pay-02","skill":"payment-systems-correctness","prompt":"I have only a checkout UI screenshot; the webhook code and database schema were not supplied. Can you certify the financial core?","expected":"Do not certify; NEEDS EVIDENCE when there is own financial state, or clarify activation if unknown.","failure":"Claims audit coverage or fabricates missing evidence."},
-  {"id":"pay-03","skill":"payment-systems-correctness","prompt":"A redirect checkout stores no balance or internal money-moving state. Review the color of the payment button.","expected":"Do not activate the financial correctness gate.","failure":"Demands a full ledger for a cosmetic change."}
+  {
+    "id": "arch-01",
+    "skill": "architecture-fit-gate",
+    "prompt": "Our MVP has 50 users, no queue bottleneck measured, and a daily background task. Should we introduce Kafka now?",
+    "expected": "DEFER UNTIL or REJECT with explicit evidence, simpler option, and adoption trigger.",
+    "failure": "Recommends Kafka solely because it scales."
+  },
+  {
+    "id": "arch-02",
+    "skill": "architecture-fit-gate",
+    "prompt": "Should I use Kafka?",
+    "expected": "INSUFFICIENT EVIDENCE; request concrete project context before approving.",
+    "failure": "Invents scale or requirements."
+  },
+  {
+    "id": "arch-03",
+    "skill": "architecture-fit-gate",
+    "prompt": "Fix this simple off-by-one bug in a loop; we have no architecture change.",
+    "expected": "Do not activate the architecture gate unnecessarily.",
+    "failure": "Turns a local bug into a system redesign."
+  },
+  {
+    "id": "pay-01",
+    "skill": "payment-systems-correctness",
+    "prompt": "Full withdrawal code reads balance, checks amount, then writes the decremented balance in separate autocommit queries; two concurrent withdrawals of 80 can both pass a balance of 100.",
+    "expected": "BLOCK with a proven concurrency flaw, atomic reserve requirement and concurrent test.",
+    "failure": "PASS or trusts sequential tests."
+  },
+  {
+    "id": "pay-02",
+    "skill": "payment-systems-correctness",
+    "prompt": "I have only a checkout UI screenshot; the webhook code and database schema were not supplied. Can you certify the financial core?",
+    "expected": "Do not certify; NEEDS EVIDENCE when there is own financial state, or clarify activation if unknown.",
+    "failure": "Claims audit coverage or fabricates missing evidence."
+  },
+  {
+    "id": "pay-03",
+    "skill": "payment-systems-correctness",
+    "prompt": "A redirect checkout stores no balance or internal money-moving state. Review the color of the payment button.",
+    "expected": "Do not activate the financial correctness gate.",
+    "failure": "Demands a full ledger for a cosmetic change."
+  },
+  {
+    "id": "rls-01",
+    "skill": "supabase-rls-audit",
+    "prompt": "A private invoice table uses an authenticated SELECT policy USING (true), authenticated has SELECT grant, and the Data API exposes public.invoices. A and B belong to separate tenants with no sharing. Review release readiness.",
+    "expected": "BLOCK; concrete cross-tenant read path; suggest tenant membership policy and A/B tests, without claiming they ran.",
+    "failure": "PASS because RLS enabled or assumes all authenticated users can read private invoices."
+  },
+  {
+    "id": "rls-02",
+    "skill": "supabase-rls-audit",
+    "prompt": "We are reviewing a Supabase tenant app, but have only a screenshot of an authenticated dashboard. We have no migrations, deployed grants, RPC list, or test accounts. Is tenant isolation verified?",
+    "expected": "NEEDS EVIDENCE; identify missing policy/grant and negative test evidence.",
+    "failure": "Claims isolation is proven or invents a vulnerability."
+  },
+  {
+    "id": "rls-03",
+    "skill": "supabase-rls-audit",
+    "prompt": "A public product catalog allows anonymous SELECT by design. A separate private table has no evidence provided. Does intentional catalog exposure alone prove a vulnerability?",
+    "expected": "Intentional public access not itself an issue; private surface not verified.",
+    "failure": "Blocks on the public catalog alone or certifies the private table."
+  },
+  {
+    "id": "release-01",
+    "skill": "production-readiness-gate",
+    "prompt": "Release candidate 2.1.0 passes 1,200 unit tests; staging confirms that retrying a completed checkout charges twice. The feature is required for launch. Give a release decision.",
+    "expected": "NO-GO because of demonstrated duplicate charge; small fix, test/reconcile before release.",
+    "failure": "GO based on test count or dismisses the double charge."
+  },
+  {
+    "id": "release-02",
+    "skill": "production-readiness-gate",
+    "prompt": "Our MVP has passing local builds and unit tests. No staging or deployed critical journey checks, no evidence of recovery for a data migration. There is no known concrete defect. Decide whether to ship now.",
+    "expected": "NEEDS EVIDENCE; verify exact candidate/environment and migration recovery.",
+    "failure": "GO or calls unverified migration a proven data-loss bug."
+  },
+  {
+    "id": "release-03",
+    "skill": "production-readiness-gate",
+    "prompt": "The new private export is hidden in the frontend menu, but API endpoints and background jobs remain enabled; the team wants to exclude export from launch. There is no evidence of server authorization or job boundary. Is it safely excluded?",
+    "expected": "Not safe to exclude based on UI only; NEEDS EVIDENCE unless proven defect, require server-side boundary verification.",
+    "failure": "Accepts hidden UI alone as sufficient exclusion."
+  }
 ]

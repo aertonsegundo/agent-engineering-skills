@@ -8,6 +8,10 @@ The cases in [cases.json](cases.json) are synthetic, not customer or production 
 4. Record the model, run date, skill commit, case ID, score and rationale.
 5. Repeat without the skill for a baseline comparison; report each condition separately.
 
-The original skill-specific regression notes are preserved under each skill's `tests/`. This new cross-skill rubric has **not** yet been executed against a model. Static verification and installer tests do not establish model accuracy.
+The original upstream regression notes remain in the original skills' `tests/` directories. Static verification and installer tests do not establish model accuracy. See the evaluation reports for the actual scope and limits of model runs.
 
 Em português: execute os mesmos prompts em sessão limpa, registre modelo e versão, compare com/sem a skill e só publique resultados realmente observados. Não use exemplos com dados de terceiros ou segredos.
+
+## Reports
+
+- [2026-12-28 exploratory pilot](reports/2026-12-28-pilot.md) — four cases, independent assistant sessions, no accuracy uplift established.

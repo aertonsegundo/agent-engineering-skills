@@ -32,11 +32,12 @@ def main() -> int:
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--target", choices=["claude", "codex"])
     target.add_argument("--dest", type=Path)
-    parser.add_argument("--skill", action="append", choices=["architecture-fit-gate", "payment-systems-correctness"])
+    catalog = [s["name"] for s in json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["skills"]]
+    parser.add_argument("--skill", action="append", choices=catalog)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     dest = args.dest or Path.home() / {"claude": ".claude", "codex": ".codex"}[args.target] / "skills"
-    names = args.skill or ["architecture-fit-gate", "payment-systems-correctness"]
+    names = args.skill or catalog
     try:
         paths = install(dest, names, args.dry_run)
     except (OSError, ValueError) as error:

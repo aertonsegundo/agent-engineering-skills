@@ -1,4 +1,4 @@
-"""Offline integrity verification of pinned upstream skill snapshots."""
+"""Offline integrity verification of pinned upstream and locally authored skills."""
 import hashlib
 import json
 from pathlib import Path

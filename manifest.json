@@ -35,6 +35,29 @@
         "references/withdrawals-and-risk.md": "ddfddc4046d6a64b90b026d6a77c5735b46325ba",
         "tests/regression-cases.md": "7603c3f2247d4b450afa2fb33400d27b98336dd6"
       }
+    },
+    {
+      "name": "supabase-rls-audit",
+      "source": "authored in this repository",
+      "version": "1.0.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "fe957e35c2f672c3f0058890077289ad5e972316",
+        "SKILL.md": "76244c30afbe80617b06911f169c31a1a3e71230",
+        "references/checks.md": "6636304258cc91f97786dc1cc11c59d92c8d40e7",
+        "references/test-matrix.md": "a121c4ea978063770ef077afb89fd669b5993785"
+      }
+    },
+    {
+      "name": "production-readiness-gate",
+      "source": "authored in this repository",
+      "version": "1.0.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "fe957e35c2f672c3f0058890077289ad5e972316",
+        "SKILL.md": "21335c9264012846981b9e425a85eff7e5b2506f",
+        "references/gates.md": "e3c5a0ab1222ac138393a07e506bdfb723bbcc3a"
+      }
     }
   ]
 }
